@@ -19,9 +19,10 @@ jobs:
 
   testflight:
     runs-on: macos-15
-    # A release can wait for a macOS runner while PR integration tests are running.
-    # Allow time for that wait plus the roughly 10-minute TestFlight build.
-    timeout-minutes: 30
+    # this workflow times our frequently. additional time doesn't seem to solve the issue though
+    # if it succeeds, it uually does in <10 minutes. if it doesn't succeed by then, then it also
+    # times out after 2 hours. :shrug:
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
