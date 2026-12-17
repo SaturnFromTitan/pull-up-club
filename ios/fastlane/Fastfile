@@ -50,12 +50,12 @@ platform :ios do
     pubspec = YAML.load_file(File.expand_path("../../pubspec.yaml", __dir__))
     marketing_version = pubspec['version'].split('+').first
 
-    latest_build_number = (latest_testflight_build_number(
+    latest_build_number = latest_testflight_build_number(
       api_key: api_key,
       app_identifier: ENV['APP_BUNDLE_ID'],
       initial_build_number: 0,
       version: marketing_version
-    ) rescue 0)
+    )
     build_number = (latest_build_number + 1).to_s
 
     # Persist build info for CI summary
@@ -81,7 +81,8 @@ platform :ios do
 
     upload_to_testflight(
       api_key: api_key,
-      skip_submission: true
+      skip_submission: true,
+      skip_waiting_for_build_processing: true
     )
   end
 end
